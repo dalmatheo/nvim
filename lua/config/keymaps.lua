@@ -28,3 +28,16 @@ vim.keymap.set("n", "<C-c><C-h>", ":EpiHeader<CR>", { desc = "Insert Epitech hea
 
 -- Clear search highlighting
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+
+-- Easy splits in normal mode
+vim.keymap.set("n", "<leader>vs", "<cmd>vsplit<cr>", { desc = "Vertical split" })
+vim.keymap.set("n", "<leader>hz", "<cmd>split<cr>", { desc = "Horizontal split" })
+
+-- Terminal (horizontal split, toggleable)
+vim.keymap.set("n", "<leader>t", "<cmd>split | terminal<cr>", { desc = "Open terminal below" })
+vim.keymap.set("t", "<C-h>", "<cmd>wincmd h<cr>", { desc = "Move to left window" })
+vim.keymap.set("t", "<C-j>", "<cmd>wincmd j<cr>", { desc = "Move to bottom window" })
+vim.keymap.set("t", "<C-k>", "<cmd>wincmd k<cr>", { desc = "Move to top window" })
+vim.keymap.set("t", "<C-l>", "<cmd>wincmd l<cr>", { desc = "Move to right window" })
+vim.keymap.set("t", "<Esc>", "<cmd>2wincmd j<cr>", { desc = "Exit terminal to normal mode" })  -- Optional: better Esc
+
