@@ -10,7 +10,7 @@ return {
     dependencies = { "williamboman/mason.nvim" },
     config = function()
       require("mason-lspconfig").setup({
-        ensure_installed = { "clangd" },
+        ensure_installed = { "clangd", "basedpyright", "yamlls", "jsonls" },
         automatic_installation = true,
       })
     end,
@@ -28,6 +28,39 @@ return {
       }
       
       vim.lsp.enable("clangd")
+
+      vim.lsp.config.basedpyright = {
+        capabilities = capabilities,
+        settings = {
+          basedpyright = {
+            analysis = {
+              autoSearchPaths = true,
+              useLibraryCodeForTypes = true,
+              diagnosticMode = "openFilesOnly",
+              typeCheckingMode = "basic",
+            },
+          },
+        },
+      }
+      vim.lsp.enable("basedpyright")
+
+      vim.lsp.config.yamlls = {
+        capabilities = capabilities,
+        settings = {
+          yaml = {
+            schemas = {
+              ["https://json.schemastore.org/github-workflow.json"] = "/.github/workflows/*",
+              ["../path/to/schema.json"] = "config.yml",
+            },
+          },
+        },
+      }
+      vim.lsp.enable("yamlls")
+
+      vim.lsp.config.jsonls = {
+        capabilities = capabilities,
+      }
+      vim.lsp.enable("jsonls")
       
       -- LSP keymaps
       vim.api.nvim_create_autocmd("LspAttach", {
@@ -47,7 +80,7 @@ return {
 
     vim.api.nvim_create_autocmd("BufWritePre", {
       group = fmt_group,
-      pattern = { "*.c" },
+      pattern = { "*.c", "*.py", "*.json", "*.yml", ".yaml" },
       callback = function(args)
         vim.lsp.buf.format({
           bufnr = args.buf,
