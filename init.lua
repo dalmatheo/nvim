@@ -1,6 +1,7 @@
+require("config.secrets").load()
+
 -- Load options and keymaps
 require("config.options")
-require("config.epitech_header")
 require("config.keymaps")
 
 -- Setup lazy.nvim and plugins
