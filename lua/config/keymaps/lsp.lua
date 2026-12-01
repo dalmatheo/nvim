@@ -13,3 +13,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
             vim.tbl_extend("force", opts, { desc = "Code action" }))
     end,
 })
+
+-- Manually refresh compile_commands.json with Space + c + c
+vim.keymap.set("n", "<leader>cc", function()
+    require("config.compiledb").run(false)
+end, { desc = "Refresh compile_commands.json with compiledb" })

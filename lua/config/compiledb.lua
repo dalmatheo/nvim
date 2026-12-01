@@ -1,3 +1,5 @@
+local M = {}
+
 local function find_makefile_root()
     local buf_name = vim.api.nvim_buf_get_name(0)
     local start_dir = (buf_name ~= "") and vim.fs.dirname(buf_name) or vim.fn.getcwd()
@@ -29,7 +31,7 @@ local function restart_clangd()
     end, 200)
 end
 
-local function run_compiledb(silent)
+function M.run(silent)
     if vim.fn.executable("compiledb") == 0 then
         if not silent then
             vim.notify("compiledb not found (install with: pip install compiledb)", vim.log.levels.WARN)
@@ -71,11 +73,8 @@ end
 vim.api.nvim_create_autocmd("VimEnter", {
     group = vim.api.nvim_create_augroup("AutoCompiledb", { clear = true }),
     callback = function()
-        run_compiledb(true)
+        M.run(true)
     end,
 })
 
--- Manually refresh compile_commands.json with Space + c + c
-vim.keymap.set("n", "<leader>cc", function()
-    run_compiledb(false)
-end, { desc = "Refresh compile_commands.json with compiledb" })
+return M
